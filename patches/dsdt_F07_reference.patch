@@ -1,0 +1,43 @@
+--- a/dsdt.dsl
++++ b/dsdt.dsl
+@@ -18,7 +18,7 @@
+  *     Compiler ID      "ACPI"
+  *     Compiler Version 0x20230628 (539166248)
+  */
+-DefinitionBlock ("", "DSDT", 2, "HPQOEM", "8E6A    ", 0x01072009)
++DefinitionBlock ("", "DSDT", 2, "HPQOEM", "8E6A    ", 0x0107200A)
+ {
+     External (_SB_.PCI0.P0EN, IntObj)
+     External (_SB_.PCI2.P2EN, IntObj)
+@@ -17410,7 +17410,7 @@
+                     CreateByteField (BUFF, 0x20, CMDD)
+                     CreateDWordField (BUFF, 0x21, ADDR)
+                     CreateByteField (BUFF, 0x25, DLEN)
+-                    CreateField (BUFF, 0xD0, 0x0190, DATA)
++                    CreateField (BUFF, 0xD0, 0x0130, DATA)
+                     Local1 = Zero
+                     While (One)
+                     {
+@@ -19950,22 +19950,7 @@
+ 
+             Method (_BST, 0, NotSerialized)  // _BST: Battery Status
+             {
+-                Local0 = Buffer (0x08){}
+-                CreateByteField (Local0, Zero, CMDD)
+-                CMDD = 0x02
+-                Local1 = SREQ (Local0, HPBM)
+-                If ((DerefOf (Local1 [Zero]) == Zero))
+-                {
+-                    CreateDWordField (DerefOf (Local1 [One]), Zero, STAD)
+-                    CreateDWordField (DerefOf (Local1 [One]), 0x04, RATD)
+-                    CreateDWordField (DerefOf (Local1 [One]), 0x08, CAPD)
+-                    CreateDWordField (DerefOf (Local1 [One]), 0x0C, VOLD)
+-                    PBST [Zero] = ToInteger (STAD)
+-                    PBST [One] = ToInteger (RATD)
+-                    PBST [0x02] = ToInteger (CAPD)
+-                    PBST [0x03] = ToInteger (VOLD)
+-                }
+-
++                UPBS ()
+                 Return (PBST) /* \_SB_.BAT0.PBST */
+             }

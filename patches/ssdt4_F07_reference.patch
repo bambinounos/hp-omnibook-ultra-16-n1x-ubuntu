@@ -1,0 +1,43 @@
+--- a/ssdt4.dsl
++++ b/ssdt4.dsl
+@@ -18,7 +18,7 @@
+  *     Compiler ID      "ACPI"
+  *     Compiler Version 0x20230628 (539166248)
+  */
+-DefinitionBlock ("", "SSDT", 2, "HPQOEM", "8E6A    ", 0x00001000)
++DefinitionBlock ("", "SSDT", 2, "HPQOEM", "8E6A    ", 0x00001001)
+ {
+     External (_SB_, DeviceObj)
+     External (_SB_.DSP1, DeviceObj)
+@@ -4850,6 +4850,7 @@
+         Device (SWD2)
+         {
+             Name (_ADR, 0x00003001FA355601)  // _ADR: Address
++            Name (_SUB, "103C8E6A")  // _SUB: Subsystem ID
+             Name (_DSD, Package (0x04)  // _DSD: Device-Specific Data
+             {
+                 ToUUID ("daffd814-6eba-4d8c-8a91-bc9bbf4aa301") /* Device Properties for _DSD */, 
+@@ -8968,6 +8969,7 @@
+         Device (SWD3)
+         {
+             Name (_ADR, 0x00003101FA355601)  // _ADR: Address
++            Name (_SUB, "103C8E6A")  // _SUB: Subsystem ID
+             Name (_DSD, Package (0x04)  // _DSD: Device-Specific Data
+             {
+                 ToUUID ("daffd814-6eba-4d8c-8a91-bc9bbf4aa301") /* Device Properties for _DSD */, 
+@@ -13086,6 +13088,7 @@
+         Device (SWD4)
+         {
+             Name (_ADR, 0x00003201FA355601)  // _ADR: Address
++            Name (_SUB, "103C8E6A")  // _SUB: Subsystem ID
+             Name (_DSD, Package (0x04)  // _DSD: Device-Specific Data
+             {
+                 ToUUID ("daffd814-6eba-4d8c-8a91-bc9bbf4aa301") /* Device Properties for _DSD */, 
+@@ -17204,6 +17207,7 @@
+         Device (SWD5)
+         {
+             Name (_ADR, 0x00003301FA355601)  // _ADR: Address
++            Name (_SUB, "103C8E6A")  // _SUB: Subsystem ID
+             Name (_DSD, Package (0x04)  // _DSD: Device-Specific Data
+             {
+                 ToUUID ("daffd814-6eba-4d8c-8a91-bc9bbf4aa301") /* Device Properties for _DSD */, 

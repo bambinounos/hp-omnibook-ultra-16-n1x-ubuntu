@@ -1,0 +1,25 @@
+# Prevent accidental commit of proprietary OEM/Windows binaries or personal hardware identifiers
+extracted_local/
+RESPALDOS_FABRICA_HP/
+IMAGEN_FABRICA_HP_N1X*/
+*.wmfw
+*.wmfw.zst
+*.bin
+*.aml
+*.img
+*.efi
+*.sys
+*.dll
+*.exe
+*.cat
+*.PNF
+*.iso
+*.zst
+*.part_*
+*.swm
+*.wim
+*.qcow2
+*.raw
+*dmidecode*
+*msdm*
+*efivars*
