@@ -1,0 +1,119 @@
+{
+  "platform": {
+    "vendor": "HP",
+    "model": "HP OmniBook Ultra Laptop 16-bk000",
+    "board_id": "8E6A",
+    "subsystem_id": "103c8e6a",
+    "soc": "NVIDIA RTX Spark N1X (GB20B 10de:2e03)",
+    "soundwire_controller": "ACPI\\NVDA9100 (mt8901-soundwire)",
+    "codec": "Cirrus Logic CS42L43 Rev A1 (sdw:0:1:01fa:4243:01)",
+    "amplifiers": "4x Cirrus Logic CS35L56 Rev B0 (sdw:0:0:01fa:3556:01:0..3)",
+    "dsp_firmware_version": "3.13.5",
+    "tuning_pid": "0x103135",
+    "tuning_tid": "0x5e0618"
+  },
+  "license_file": "firmware/cirrus/LICENCE.cirrus",
+  "files": [
+    {
+      "role": "Halo Core DSP firmware (shared across all 4 CS35L56 Rev B0 amplifiers)",
+      "windows_source_name": "b0_dflt_35l56_3.13.5.wmfw",
+      "repo_path": "firmware/cirrus/103c8e6a/cs35l56-b0-dsp1-misc-103c8e6a.wmfw",
+      "linux_primary_name": "cs35l56-b0-dsp1-misc-103c8e6a.wmfw",
+      "linux_symlinks": [
+        "cs35l56-b0-dsp1-misc-103c8e6a-spkid0.wmfw",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a.wmfw",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-spkid0.wmfw"
+      ],
+      "size_bytes": 35804,
+      "sha256": "816853191b40050c31fbeba1c82aff3dab8ab69b30e82e5b9274b7f1d0c10eb6"
+    },
+    {
+      "role": "Right Woofer (RW)",
+      "acpi_node": "SWD2",
+      "soundwire_dev": "sdw:0:0:01fa:3556:01:0",
+      "alsa_prefix": "AMP1",
+      "link_uid": "l0u0",
+      "tuning_sid": "0x231009",
+      "windows_source_name": "b0_dflt_8e6a_rw_l0u0.bin",
+      "repo_path": "firmware/cirrus/103c8e6a/cs35l56-b0-dsp1-misc-103c8e6a-amp1.bin",
+      "linux_primary_name": "cs35l56-b0-dsp1-misc-103c8e6a-amp1.bin",
+      "linux_symlinks": [
+        "cs35l56-b0-dsp1-misc-103c8e6a-spkid0-amp1.bin",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-amp1.bin",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-spkid0-amp1.bin",
+        "cs35l56-b0-dsp1-misc-103c8e6a-l0u0.bin",
+        "cs35l56-b0-dsp1-misc-103c8e6a-spkid0-l0u0.bin",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-l0u0.bin",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-spkid0-l0u0.bin"
+      ],
+      "size_bytes": 11480,
+      "sha256": "e95c110f512231e8f28e5e749caa301165c2fb9d8ce5b5da2f57f4919c3859a6"
+    },
+    {
+      "role": "Left Woofer (LW)",
+      "acpi_node": "SWD3",
+      "soundwire_dev": "sdw:0:0:01fa:3556:01:1",
+      "alsa_prefix": "AMP2",
+      "link_uid": "l0u1",
+      "tuning_sid": "0x231109",
+      "windows_source_name": "b0_dflt_8e6a_lw_l0u1.bin",
+      "repo_path": "firmware/cirrus/103c8e6a/cs35l56-b0-dsp1-misc-103c8e6a-amp2.bin",
+      "linux_primary_name": "cs35l56-b0-dsp1-misc-103c8e6a-amp2.bin",
+      "linux_symlinks": [
+        "cs35l56-b0-dsp1-misc-103c8e6a-spkid0-amp2.bin",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-amp2.bin",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-spkid0-amp2.bin",
+        "cs35l56-b0-dsp1-misc-103c8e6a-l0u1.bin",
+        "cs35l56-b0-dsp1-misc-103c8e6a-spkid0-l0u1.bin",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-l0u1.bin",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-spkid0-l0u1.bin"
+      ],
+      "size_bytes": 11480,
+      "sha256": "eeac56094881e4fd872bfeb866251025e8dce0b98ef06b14892fafc6441f9a9a"
+    },
+    {
+      "role": "Left Tweeter (LT)",
+      "acpi_node": "SWD4",
+      "soundwire_dev": "sdw:0:0:01fa:3556:01:2",
+      "alsa_prefix": "AMP3",
+      "link_uid": "l0u2",
+      "tuning_sid": "0x231209",
+      "windows_source_name": "b0_dflt_8e6a_lt_l0u2.bin",
+      "repo_path": "firmware/cirrus/103c8e6a/cs35l56-b0-dsp1-misc-103c8e6a-amp3.bin",
+      "linux_primary_name": "cs35l56-b0-dsp1-misc-103c8e6a-amp3.bin",
+      "linux_symlinks": [
+        "cs35l56-b0-dsp1-misc-103c8e6a-spkid0-amp3.bin",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-amp3.bin",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-spkid0-amp3.bin",
+        "cs35l56-b0-dsp1-misc-103c8e6a-l0u2.bin",
+        "cs35l56-b0-dsp1-misc-103c8e6a-spkid0-l0u2.bin",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-l0u2.bin",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-spkid0-l0u2.bin"
+      ],
+      "size_bytes": 11448,
+      "sha256": "9e31dfffac34e6b478c76e6ef2ce405076cce069f51aeaab2e350f7fada33804"
+    },
+    {
+      "role": "Right Tweeter (RT)",
+      "acpi_node": "SWD5",
+      "soundwire_dev": "sdw:0:0:01fa:3556:01:3",
+      "alsa_prefix": "AMP4",
+      "link_uid": "l0u3",
+      "tuning_sid": "0x231309",
+      "windows_source_name": "b0_dflt_8e6a_rt_l0u3.bin",
+      "repo_path": "firmware/cirrus/103c8e6a/cs35l56-b0-dsp1-misc-103c8e6a-amp4.bin",
+      "linux_primary_name": "cs35l56-b0-dsp1-misc-103c8e6a-amp4.bin",
+      "linux_symlinks": [
+        "cs35l56-b0-dsp1-misc-103c8e6a-spkid0-amp4.bin",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-amp4.bin",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-spkid0-amp4.bin",
+        "cs35l56-b0-dsp1-misc-103c8e6a-l0u3.bin",
+        "cs35l56-b0-dsp1-misc-103c8e6a-spkid0-l0u3.bin",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-l0u3.bin",
+        "cs35l56-b0-030404-dsp1-misc-103c8e6a-spkid0-l0u3.bin"
+      ],
+      "size_bytes": 11448,
+      "sha256": "cf6fb095d0849a4ef1bfeb489302d1508a9d00233fd1c169b1f21c91b2d642ee"
+    }
+  ]
+}

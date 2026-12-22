@@ -18,7 +18,15 @@
                      Local1 = Zero
                      While (One)
                      {
-@@ -19950,22 +19950,7 @@
+@@ -17700,6 +17700,7 @@
+ 
+             Method (_FST, 0, NotSerialized)  // _FST: Fan Status
+             {
++                F1LS ()
+                 TFST [One] = FSLV /* \_SB_.FAN0.FSLV */
+                 TFST [0x02] = F1CS /* \_SB_.FAN0.F1CS */
+                 Return (TFST) /* \_SB_.FAN0.TFST */
+@@ -19950,22 +19951,7 @@
  
              Method (_BST, 0, NotSerialized)  // _BST: Battery Status
              {
@@ -41,3 +49,4 @@
 +                UPBS ()
                  Return (PBST) /* \_SB_.BAT0.PBST */
              }
+ 

@@ -1,11 +1,15 @@
-# Prevent accidental commit of proprietary OEM/Windows binaries or personal hardware identifiers
+# Prevent accidental commit of local dumps, disk images, or personal hardware identifiers
 extracted_local/
 RESPALDOS_FABRICA_HP/
 IMAGEN_FABRICA_HP_N1X*/
+__pycache__/
+*.pyc
 *.wmfw
 *.wmfw.zst
 *.bin
 *.aml
+*.dat
+*.dsl
 *.img
 *.efi
 *.sys
@@ -23,3 +27,12 @@ IMAGEN_FABRICA_HP_N1X*/
 *dmidecode*
 *msdm*
 *efivars*
+
+# Allow unmodified redistributable Cirrus Logic CS35L56 (103c:8e6a) DSP firmware & tunings
+# bundled together with firmware/cirrus/LICENCE.cirrus
+!firmware/
+!firmware/cirrus/
+!firmware/cirrus/LICENCE.cirrus
+!firmware/cirrus/103c8e6a/
+!firmware/cirrus/103c8e6a/*.wmfw
+!firmware/cirrus/103c8e6a/*.bin
