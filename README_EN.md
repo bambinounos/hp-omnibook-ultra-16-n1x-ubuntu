@@ -98,6 +98,15 @@ python3 -m unittest discover -s tests -v
 
 ---
 
+## 5. FAQ — Why does `NVIDIA X Server Settings` show GPU Memory as *"Unknown"* and `nvidia-smi` show *"Memory-Usage: Not Supported"*?
+
+This is **expected behavior by design** on NVIDIA **Unified Memory Architecture (UMA)** SoCs such as **RTX Spark N1X (`GB20B`)** and **DGX Spark (`GB10`)**:
+- `nvidia-settings` (`TotalDedicatedGPUMemory`) and `nvidia-smi`'s global framebuffer summary (`nvmlDeviceGetMemoryInfo`) query a discrete, isolated VRAM pool. Because the 20 ARM cores and the Blackwell GPU share the 128 GB LPDDR5x-9400 unified pool directly, NVML intentionally returns `Operation not supported` (displayed as *"Unknown"* in the legacy X11 GUI).
+- **CUDA, Ollama, PyTorch, and Blender see and use the full ~120 GiB** via the CUDA Runtime API (`cudaMemGetInfo`), which `bash scripts/02_install_ubuntu_hp_8e6a.sh --status` queries and displays automatically when CUDA is installed.
+- To monitor unified memory and active GPU compute workloads, use `btop`, `free -h`, `nvtop`, or `nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv`.
+
+---
+
 ## Licensing
 
 - **Scripts, ACPI compiler, tests, and documentation:** MIT License ([`LICENSE`](LICENSE)).

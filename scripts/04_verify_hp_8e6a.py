@@ -18,6 +18,7 @@ Audita todos los subsistemas de hardware sin modificar el sistema:
 from __future__ import annotations
 
 import argparse
+import ctypes
 import glob
 import json
 import os
@@ -44,6 +45,27 @@ def get_kernel_log() -> str:
     return ""
 
 
+def query_cuda_unified_memory() -> dict[str, float] | None:
+    candidates = (
+        "/usr/local/cuda-13.4/lib64/libcudart.so",
+        "/usr/local/cuda/lib64/libcudart.so",
+        "libcudart.so",
+    )
+    for lib_path in candidates:
+        try:
+            cudart = ctypes.CDLL(lib_path)
+            c_free = ctypes.c_size_t()
+            c_total = ctypes.c_size_t()
+            if cudart.cudaMemGetInfo(ctypes.byref(c_free), ctypes.byref(c_total)) == 0 and c_total.value > 0:
+                return {
+                    "total_gib": round(c_total.value / (1024**3), 2),
+                    "free_gib": round(c_free.value / (1024**3), 2),
+                }
+        except OSError:
+            continue
+    return None
+
+
 def collect_status() -> dict[str, Any]:
     board = read_text_safe("/sys/class/dmi/id/board_name") or "N/D"
     product = read_text_safe("/sys/class/dmi/id/product_name") or "N/D"
@@ -60,6 +82,7 @@ def collect_status() -> dict[str, Any]:
     m_mem = re.search(r"^MemTotal:\s+(\d+)\s+kB", meminfo, re.M)
     if m_mem:
         mem_gib = round(int(m_mem.group(1)) / 1048576.0, 2)
+    cuda_mem = query_cuda_unified_memory()
 
     gpu_info = "N/D"
     gpu_ok = False
@@ -146,6 +169,7 @@ def collect_status() -> dict[str, Any]:
             "mem_sleep": mem_sleep,
         },
         "memory_gib": mem_gib,
+        "cuda_unified_memory": cuda_mem,
         "gpu": {
             "nvidia_smi": gpu_info,
             "backlight_nvidia_0": backlight_ok,
@@ -191,7 +215,13 @@ def main() -> int:
         print(f"[{mark(chk['board_8e6a'])}] Placa / BIOS       : {report['hardware']['board']} ({report['hardware']['product']}) | BIOS {report['hardware']['bios']}")
         print(f"[{mark(chk['kernel_nvidia_bos'])}] Kernel activo      : {report['kernel']['release']} ({report['kernel']['arch']}, PAGESIZE={report['kernel']['pagesize']})")
         print(f"[{mark(chk['sleep_deep'])}] Suspension         : {report['kernel']['mem_sleep']}")
-        print(f"[{mark(chk['unified_ram_unlocked'])}] Memoria visible    : {report['memory_gib']} GiB")
+        cuda_str = (
+            f" | CUDA cudaMemGetInfo={report['cuda_unified_memory']['total_gib']} GiB total "
+            f"({report['cuda_unified_memory']['free_gib']} GiB libres)"
+            if report["cuda_unified_memory"]
+            else " (UMA compartida CPU+GPU)"
+        )
+        print(f"[{mark(chk['unified_ram_unlocked'])}] Memoria unificada  : {report['memory_gib']} GiB en Linux{cuda_str}")
         print(f"[{mark(chk['nvidia_gpu_active'])}] GPU Blackwell      : {report['gpu']['nvidia_smi']} | backlight={report['gpu']['backlight_nvidia_0']} | TDP_AC={report['gpu']['ac_tdp_unlock_conf']}")
         print(
             f"[{mark(chk['acpi_override_clean'])}] Override ACPI      : tablas={report['acpi']['cpio_aml_tables']} | "

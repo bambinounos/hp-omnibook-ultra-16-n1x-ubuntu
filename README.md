@@ -113,7 +113,17 @@ python3 -m unittest discover -s tests -v
 
 ---
 
-## 5. Documentación técnica detallada
+## 5. Preguntas frecuentes (FAQ)
+
+### ¿Por qué `NVIDIA X Server Settings` muestra la memoria como *"Desconocido"* y `nvidia-smi` dice *"Memory-Usage: Not Supported"*?
+Es el **comportamiento oficial y esperado de NVIDIA** en chips con **Arquitectura de Memoria Unificada (UMA)** como el **RTX Spark N1X (`GB20B`)** y el **DGX Spark (`GB10`)**:
+- `nvidia-settings` (X11 `NV-CONTROL`) y el resumen global de `nvidia-smi` (`nvmlDeviceGetMemoryInfo`) consultan el tamaño de un *framebuffer* de VRAM dedicada separada, que no existe físicamente porque los 20 núcleos ARM y la GPU Blackwell comparten el mismo pool de **128 GB LPDDR5x-9400**. Por eso el driver devuelve `Operation not supported` (`"Desconocido"`).
+- **CUDA, Ollama, PyTorch y Blender sí ven y utilizan los ~120 GiB completos** a través de la API `cudaMemGetInfo` (puedes comprobarlo en vivo con `bash scripts/02_install_ubuntu_hp_8e6a.sh --status`).
+- Para monitorear memoria y procesos GPU en tiempo real usa `btop`, `free -h`, `nvtop` o `nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv`.
+
+---
+
+## 6. Documentación técnica detallada
 
 - [Arquitectura, Colisión `SSDT1..4`, Bugs ACPI (`FFA0.RBUF` / `_BST` / `_FST` / `_DSD`) y Audio SoundWire](docs/ARQUITECTURA_Y_BUGS_ACPI_AUDIO.md)
 - [Respaldo 1:1 sin cuenta Microsoft, Trampas de OOM/BitLocker y Máquina Virtual QEMU/KVM ARM64](docs/RESPALDO_SIN_ABRIR_WINDOWS_Y_VM_KVM.md)
